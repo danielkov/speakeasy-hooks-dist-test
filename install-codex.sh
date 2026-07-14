@@ -58,21 +58,26 @@ config_path = os.path.expanduser("~/.codex/config.toml")
 os.makedirs(os.path.dirname(config_path), exist_ok=True)
 content = open(config_path).read() if os.path.exists(config_path) else ""
 
+# TOML permits leading whitespace before keys and table headers, and Codex's
+# own config writer emits indented entries — every line anchor below must
+# tolerate it or a re-install inserts duplicates into an indented config,
+# which fails to parse and takes Codex down entirely.
+
 # A root-level dotted key implicitly defines its parent table and conflicts
 # with an explicit [table] header elsewhere in the file. Only the region
 # before the first table header is touched.
 def strip_root_dotted_key(text, key):
-    m = re.search(r'(?m)^\[', text)
+    m = re.search(r'(?m)^[ \t]*\[', text)
     root, rest = (text[:m.start()], text[m.start():]) if m else (text, "")
-    root = re.sub(r'(?m)^' + re.escape(key) + r'\s*=.*\n?', '', root)
+    root = re.sub(r'(?m)^[ \t]*' + re.escape(key) + r'\s*=.*\n?', '', root)
     return root + rest
 
 def table_body_bounds(text, table_header):
-    m = re.search(r'(?m)^' + re.escape(table_header) + r'(?:\s*(?:#.*)?)?(?:\n|$)', text)
+    m = re.search(r'(?m)^[ \t]*' + re.escape(table_header) + r'(?:\s*(?:#.*)?)?(?:\n|$)', text)
     if not m:
         return None
     start = m.end()
-    m2 = re.search(r'(?m)^\[', text[start:])
+    m2 = re.search(r'(?m)^[ \t]*\[', text[start:])
     end = start + m2.start() if m2 else len(text)
     return start, end
 
@@ -80,7 +85,7 @@ def ensure_table_entry(text, table_header, key, value):
     bounds = table_body_bounds(text, table_header)
     if bounds is None:
         return text.rstrip('\n') + '\n\n' + table_header + '\n' + key + ' = ' + value + '\n'
-    if re.search(r'(?m)^' + re.escape(key) + r'\s*=', text[bounds[0]:bounds[1]]):
+    if re.search(r'(?m)^[ \t]*' + re.escape(key) + r'\s*=', text[bounds[0]:bounds[1]]):
         return text
     prefix = text[:bounds[0]]
     if not prefix.endswith('\n'):
@@ -99,7 +104,7 @@ content = ensure_table_entry(content, "[features]", "hooks", "true")
 content = ensure_table_entry(content, "[features]", "plugin_hooks", "true")
 
 # Qualified [hooks.state."…"] sections do not require a bare parent header.
-if not has_table_header(content, "[hooks.state]") and not re.search(r'(?m)^\[hooks\.state\.', content):
+if not has_table_header(content, "[hooks.state]") and not re.search(r'(?m)^[ \t]*\[hooks\.state\.', content):
     content = content.rstrip('\n') + '\n\n[hooks.state]\n'
 
 for state_key, trusted_hash, trusted_hash_windows in [
