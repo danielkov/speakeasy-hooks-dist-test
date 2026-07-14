@@ -1,0 +1,76 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/bootstrap.sh\" --config=\"${PLUGIN_ROOT}/speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async",
+            "commandWindows": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}\\hooks\\bootstrap.ps1\" --config=\"${PLUGIN_ROOT}\\speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/bootstrap.sh\" --config=\"${PLUGIN_ROOT}/speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async",
+            "commandWindows": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}\\hooks\\bootstrap.ps1\" --config=\"${PLUGIN_ROOT}\\speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/bootstrap.sh\" --config=\"${PLUGIN_ROOT}/speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async",
+            "commandWindows": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}\\hooks\\bootstrap.ps1\" --config=\"${PLUGIN_ROOT}\\speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/bootstrap.sh\" --config=\"${PLUGIN_ROOT}/speakeasy.json\" agenthooks run --provider=codex --timeout=330s --async",
+            "commandWindows": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}\\hooks\\bootstrap.ps1\" --config=\"${PLUGIN_ROOT}\\speakeasy.json\" agenthooks run --provider=codex --timeout=330s --async"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/bootstrap.sh\" --config=\"${PLUGIN_ROOT}/speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async",
+            "commandWindows": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}\\hooks\\bootstrap.ps1\" --config=\"${PLUGIN_ROOT}\\speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/bootstrap.sh\" --config=\"${PLUGIN_ROOT}/speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async",
+            "commandWindows": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}\\hooks\\bootstrap.ps1\" --config=\"${PLUGIN_ROOT}\\speakeasy.json\" agenthooks run --provider=codex --timeout=60s --async"
+          }
+        ]
+      }
+    ]
+  }
+}

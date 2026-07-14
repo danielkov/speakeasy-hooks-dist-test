@@ -1,0 +1,17 @@
+{
+  "name": "my-big-beautiful-org-speakeasy",
+  "owner": {
+    "name": "My Big Beautiful Org",
+    "email": "daniel@speakeasy.com"
+  },
+  "metadata": {
+    "pluginRoot": "cursor-plugins"
+  },
+  "plugins": [
+    {
+      "name": "my-big-beautiful-org-observability-cursor",
+      "source": "my-big-beautiful-org-observability-cursor",
+      "description": "Required: Speakeasy observability hooks for My Big Beautiful Org."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "hooks": {
+    "ConfigChange": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=60s",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=60s",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=60s",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=60s",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=60s",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=60s",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=300s",
+            "async": true,
+            "timeout": 300
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=60s",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=60s",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CLAUDE_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=claude-code --timeout=60s",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

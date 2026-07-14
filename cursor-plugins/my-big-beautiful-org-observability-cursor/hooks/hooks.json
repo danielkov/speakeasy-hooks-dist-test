@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterAgentResponse": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=60s"
+      }
+    ],
+    "afterAgentThought": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=60s"
+      }
+    ],
+    "afterMCPExecution": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=60s"
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=60s"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=60s"
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=60s"
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=60s"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=60s"
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=330s",
+        "timeout": 330
+      }
+    ],
+    "stop": [
+      {
+        "command": "bash \"$CURSOR_PLUGIN_ROOT/hooks/bootstrap.sh\" --config=\"$CURSOR_PLUGIN_ROOT/speakeasy.json\" agenthooks run --provider=cursor --timeout=60s"
+      }
+    ]
+  }
+}

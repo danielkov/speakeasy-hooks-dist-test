@@ -1,0 +1,19 @@
+{
+  "name": "my-big-beautiful-org-speakeasy",
+  "interface": {
+    "displayName": "My Big Beautiful Org Plugins"
+  },
+  "plugins": [
+    {
+      "name": "my-big-beautiful-org-observability-codex",
+      "source": {
+        "source": "local",
+        "path": "./my-big-beautiful-org-observability-codex"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_USE"
+      }
+    }
+  ]
+}

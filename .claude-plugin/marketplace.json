@@ -1,0 +1,15 @@
+{
+  "name": "my-big-beautiful-org-speakeasy",
+  "owner": {
+    "name": "My Big Beautiful Org",
+    "email": "daniel@speakeasy.com"
+  },
+  "plugins": [
+    {
+      "name": "my-big-beautiful-org-observability",
+      "displayName": "My Big Beautiful Org Observability",
+      "source": "./my-big-beautiful-org-observability",
+      "description": "Required: Speakeasy observability hooks for My Big Beautiful Org."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "my-big-beautiful-org-observability",
+  "displayName": "My Big Beautiful Org Observability",
+  "description": "Speakeasy observability hooks for My Big Beautiful Org. Install this plugin to forward tool events to your team's Speakeasy dashboard.",
+  "version": "0.15.0.15.1",
+  "author": {
+    "name": "My Big Beautiful Org",
+    "url": "https://getgram.ai"
+  },
+  "homepage": "https://getgram.ai"
+}

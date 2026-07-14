@@ -1,0 +1,11 @@
+{
+  "name": "my-big-beautiful-org-observability-cursor",
+  "displayName": "Observability (Cursor)",
+  "description": "Speakeasy observability hooks for My Big Beautiful Org. Install this plugin to forward tool events to your team's Speakeasy dashboard.",
+  "version": "0.15.0.15.1",
+  "author": {
+    "name": "My Big Beautiful Org",
+    "email": "daniel@speakeasy.com"
+  },
+  "homepage": "https://getgram.ai"
+}
