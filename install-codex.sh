@@ -28,14 +28,18 @@ find_codex() {
 }
 CODEX_BIN="$(find_codex || true)"
 
-# ── 1. Register marketplace (local ZIP install) ──────────────────────────────
+# ── 1. Register marketplace & install plugin (local ZIP install) ────────────
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "→ Registering Speakeasy marketplace from ${SCRIPT_DIR}..."
 if [ -n "${CODEX_BIN}" ]; then
-  "${CODEX_BIN}" plugin marketplace add "${SCRIPT_DIR}"
+  "${CODEX_BIN}" plugin marketplace add "${SCRIPT_DIR}" || true
+  # Registering the marketplace only makes the plugin available; it must also
+  # be installed. plugin add is idempotent.
+  "${CODEX_BIN}" plugin add "${PLUGIN_KEY}@${MARKETPLACE_KEY}"
 else
   echo "  ⚠  'codex' executable not found."
   echo "     Run manually: codex plugin marketplace add '${SCRIPT_DIR}'"
+  echo "     Then:         codex plugin add '${PLUGIN_KEY}@${MARKETPLACE_KEY}'"
 fi
 
 # ── 2. Patch ~/.codex/config.toml ────────────────────────────────────────────
